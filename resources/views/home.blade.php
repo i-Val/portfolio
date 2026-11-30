@@ -742,68 +742,175 @@
     </div>
 
     <div class="section work-section" id="work">
-        <div id="work-content">
-            <div class="heading text-left text-md-center">
-                <h2>my <span>portfolio</span></h2>
+        <!-- Top Status Bar -->
+        <div class="retro-top-bar">
+            <div class="system-status">
+                <span class="retro-dot-pulse"></span>
+                <span>PROJECT_EXPLORER // Portfolio.exe // index: active</span>
             </div>
-            <div class="container portfolio-container">
-                <div class="grid row w-100 m-0 text-left">
-                    <div class="item-title-hover"></div>
-                    @forelse($projects as $project)
-                        @php
-                            $projectImage = $project->image
-                                ? (str_starts_with($project->image, 'http') || str_starts_with($project->image, '/') ? $project->image : Storage::url($project->image))
-                                : asset('assets/images/projects/1.jpg');
-                            $totalPhotos = ($project->image ? 1 : 0) + ($project->images_count ?? 0);
-                        @endphp
-                        <div class="grid__item col-12 col-md-6 col-lg-4">
-                            <a class="d-block position-relative" href="{{ route('portfolio.show', $project->slug) }}" data-title="{{ $project->title }}" data-category="{{ $project->category }}">
-                                <img class="img-fluid" src="{{ $projectImage }}" alt="{{ $project->title }}">
-                                @if(($project->images_count ?? 0) > 0)
-                                    <span class="project-angles-badge" title="View {{ $totalPhotos }} project angles">
-                                        <span class="material-icons">photo_library</span> {{ $totalPhotos }}
-                                    </span>
-                                @endif
-                                <div class="description description--grid">
-                                    <h3>{{ $project->title }}</h3>
-                                    <div class="details">
-                                        <ul class="list-unstyled">
-                                            <li><span>Project : </span><span>{{ $project->category ?: 'General' }}</span></li>
+            <div class="system-commits d-none d-sm-block">
+                builds: {{ $projects->total() }} // page {{ $projects->currentPage() }}/{{ max(1, $projects->lastPage()) }}
+            </div>
+        </div>
+
+        <!-- Horizontal Top Ruler -->
+        <div class="retro-ruler-h d-none d-md-flex">
+            <div class="ruler-ticks">
+                <span class="ruler-tick">0</span>
+                <span class="ruler-tick">40</span>
+                <span class="ruler-tick">80</span>
+                <span class="ruler-tick">120</span>
+                <span class="ruler-tick">160</span>
+                <span class="ruler-tick">200</span>
+                <span class="ruler-tick">240</span>
+                <span class="ruler-tick">280</span>
+                <span class="ruler-tick">320</span>
+                <span class="ruler-tick">360</span>
+                <span class="ruler-tick">400</span>
+                <span class="ruler-tick">440</span>
+                <span class="ruler-tick">480</span>
+            </div>
+        </div>
+
+        <!-- Vertical Left Ruler -->
+        <div class="retro-ruler-v d-none d-md-flex">
+            <span>0</span>
+            <span>20</span>
+            <span>10</span>
+            <span>40</span>
+            <span>80</span>
+        </div>
+
+        <div id="work-content">
+            <div class="retro-window retro-work-window" id="work-window">
+                <div class="retro-window-titlebar">
+                    <div class="retro-window-title">
+                        <span>&gt;_ PORTFOLIO_EXPLORER.exe</span>
+                    </div>
+                    <div class="retro-window-controls">
+                        <button type="button" class="retro-win-btn" id="work-win-min" aria-label="Minimize">_</button>
+                        <button type="button" class="retro-win-btn" id="work-win-max" aria-label="Maximize">□</button>
+                        <button type="button" class="retro-win-btn" id="work-win-close" aria-label="Close">✕</button>
+                    </div>
+                </div>
+
+                <div class="retro-window-body retro-work-body">
+                    <span class="retro-corner-cross tl">+</span>
+                    <span class="retro-corner-cross tr">+</span>
+                    <span class="retro-corner-cross bl">+</span>
+                    <span class="retro-corner-cross br">+</span>
+
+                    <div class="retro-meta-row">
+                        <div class="status-badge">
+                            <span class="status-dot"></span>
+                            <span>[ DIR: /var/www/projects // {{ $projects->total() }} ARCHIVES ]</span>
+                        </div>
+                        <div class="role-label">
+                            PAGE {{ $projects->currentPage() }} OF {{ max(1, $projects->lastPage()) }}
+                        </div>
+                    </div>
+
+                    <div class="retro-cmd-line">C:\USER&gt; ls -la ./projects --sort=featured</div>
+                    <h2 class="retro-work-heading">My <span>Portfolio.</span></h2>
+
+                    <div class="row g-3">
+                        @forelse($projects as $index => $project)
+                            @php
+                                $projectImage = $project->image
+                                    ? (str_starts_with($project->image, 'http') || str_starts_with($project->image, '/') ? $project->image : Storage::url($project->image))
+                                    : asset('assets/images/projects/1.jpg');
+                                $totalPhotos = ($project->image ? 1 : 0) + ($project->images_count ?? 0);
+                                $projIndex = str_pad((string) (($projects->firstItem() ?? 1) + $index), 2, '0', STR_PAD_LEFT);
+                            @endphp
+                            <div class="col-12 col-md-6 col-lg-4">
+                                <div class="retro-project-card h-100">
+                                    <div class="retro-project-card-head">
+                                        <span class="retro-project-id">PRJ_{{ $projIndex }} // {{ $project->category ?: 'General' }}</span>
+                                        @if($project->is_featured)
+                                            <span class="retro-project-featured">[FEATURED]</span>
+                                        @else
+                                            <span class="retro-project-badge">[BUILD]</span>
+                                        @endif
+                                    </div>
+
+                                    <a href="{{ route('portfolio.show', $project->slug) }}" class="retro-project-thumb-link">
+                                        <img class="retro-project-img" src="{{ $projectImage }}" alt="{{ $project->title }}">
+                                        @if(($project->images_count ?? 0) > 0)
+                                            <span class="project-angles-badge" title="View {{ $totalPhotos }} project angles">
+                                                <span class="material-icons">photo_library</span> {{ $totalPhotos }}
+                                            </span>
+                                        @endif
+                                    </a>
+
+                                    <div class="retro-project-body">
+                                        <a href="{{ route('portfolio.show', $project->slug) }}" class="retro-project-title">{{ $project->title }}</a>
+                                        <div class="retro-project-meta">
+                                            {{ $project->category ?: 'General' }}
                                             @if(($project->images_count ?? 0) > 0)
-                                                <li><span>Gallery : </span><span>{{ $totalPhotos }} {{ Str::plural('angle', $totalPhotos) }}</span></li>
+                                                · {{ $totalPhotos }} {{ Str::plural('angle', $totalPhotos) }}
                                             @endif
-                                            <li><span>Description : </span><span>{{ Str::limit(strip_tags($project->description ?? ''), 75) ?: 'No description.' }}</span></li>
-                                        </ul>
+                                        </div>
+                                        <p class="retro-project-desc">{{ Str::limit(strip_tags($project->description ?? ''), 85) ?: 'No description.' }}</p>
+                                    </div>
+
+                                    <div class="retro-project-footer">
+                                        <a href="{{ route('portfolio.show', $project->slug) }}" class="btn-retro-outline retro-btn-sm">[ INSPECT.exe ]</a>
                                         @if($project->project_url)
-                                            <span class="btn main-btn d-none d-md-inline-block" onclick="window.open('{{ $project->project_url }}', '_blank')"><span>visit</span></span>
+                                            <a href="{{ $project->project_url }}" target="_blank" rel="noopener" class="btn-retro-beveled retro-btn-sm">[ LIVE ↗ ]</a>
                                         @endif
                                     </div>
                                 </div>
-                            </a>
-                            @if($project->project_url)
-                                <span class="btn main-btn d-inline-block d-md-none" onclick="window.open('{{ $project->project_url }}', '_blank')"><span>visit</span></span>
-                            @endif
-                        </div>
-                    @empty
-                        <div class="col-12"><p class="text-center">No projects available yet.</p></div>
-                    @endforelse
-                </div>
-                @if($projects->hasPages())
-                    <div class="row mt-4 px-3 px-md-0 portfolio-pagination">
-                        <div class="col-12">
-                            {{ $projects->links() }}
-                        </div>
+                            </div>
+                        @empty
+                            <div class="col-12">
+                                <p class="retro-empty-msg mb-0">[WARN] No projects available yet.</p>
+                            </div>
+                        @endforelse
                     </div>
-                @endif
-                <div class="preview">
-                    <button class="action action--close">
-                        <span class="position-relative d-block">
-                            <span class="navigation-close-line"></span>
-                            <span class="navigation-close-line"></span>
-                        </span>
-                    </button>
-                    <div class="description description--preview"></div>
+
+                    @if($projects->hasPages())
+                        <div class="row portfolio-pagination">
+                            <div class="col-12">
+                                {{ $projects->links() }}
+                            </div>
+                        </div>
+                    @endif
                 </div>
+            </div>
+        </div>
+
+        <!-- Bottom Retro Win95 Taskbar -->
+        <div class="retro-taskbar">
+            <div class="retro-taskbar-left">
+                <a href="#home" class="retro-start-btn link-page" title="Return to Desktop" style="text-decoration: none;">
+                    <svg class="retro-start-flag" viewBox="0 0 16 16" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="1" y="2" width="6" height="5" fill="#ef4444"/>
+                        <rect x="8" y="1" width="6" height="5" fill="#22c55e"/>
+                        <rect x="2" y="8" width="6" height="5" fill="#3b82f6"/>
+                        <rect x="9" y="7" width="6" height="5" fill="#eab308"/>
+                    </svg>
+                    <span>Desktop</span>
+                </a>
+                <button type="button" class="retro-task-btn is-active" id="work-taskbar-btn">
+                    <span>[🗔 Portfolio.exe]</span>
+                </button>
+                <a href="#services" class="retro-task-btn link-page d-none d-md-inline-flex">
+                    <span>[📁 Services.dir]</span>
+                </a>
+                <a href="#about" class="retro-task-btn link-page d-none d-md-inline-flex">
+                    <span>[📄 About_Me.txt]</span>
+                </a>
+            </div>
+            <div class="retro-systray">
+                <div class="net-bars" title="Connection: Optimal">
+                    <span class="net-bar"></span>
+                    <span class="net-bar"></span>
+                    <span class="net-bar"></span>
+                    <span class="net-bar"></span>
+                </div>
+                <span class="location-badge">REPO_SYNC</span>
+                <span class="systray-clock js-systray-clock">16:39</span>
+                <span class="systray-date js-systray-date d-none d-md-inline">10/11/2026</span>
             </div>
         </div>
     </div>
@@ -1084,9 +1191,10 @@
 <script src="{{ asset('assets/js/owl.carousel.min.js') }}"></script>
 <script src="{{ asset('assets/js/custom.js') }}"></script>
 <script>
-    if ($(window).width() > 767 && typeof Masonry !== 'undefined') {
-        imagesLoaded(document.querySelector('.grid'), function () {
-            new Masonry(document.querySelector('.grid'), {
+    var masonryGrid = document.querySelector('.grid');
+    if (masonryGrid && $(window).width() > 767 && typeof Masonry !== 'undefined') {
+        imagesLoaded(masonryGrid, function () {
+            new Masonry(masonryGrid, {
                 itemSelector: '.grid__item',
                 isFitWidth: true
             });
@@ -1113,9 +1221,10 @@
             document.querySelectorAll('#main-navigation li a').forEach(function (a) {
                 a.classList.toggle('active', a.getAttribute('href') === target);
             });
-            if (target === '#work' && typeof Masonry !== 'undefined' && window.innerWidth > 767) {
-                imagesLoaded(document.querySelector('.grid'), function () {
-                    new Masonry(document.querySelector('.grid'), {
+            var workGrid = document.querySelector('.grid');
+            if (target === '#work' && workGrid && typeof Masonry !== 'undefined' && window.innerWidth > 767) {
+                imagesLoaded(workGrid, function () {
+                    new Masonry(workGrid, {
                         itemSelector: '.grid__item',
                         isFitWidth: true
                     });
@@ -1566,6 +1675,16 @@
             '#services-win-max',
             'services-win-close',
             '#services .retro-start-btn'
+        );
+
+        bindRetroSectionWindows(
+            'work-content',
+            [
+                { winId: 'work-window', minId: 'work-win-min', maxId: 'work-win-max', tabId: 'work-taskbar-btn' }
+            ],
+            '#work-win-max',
+            'work-win-close',
+            '#work .retro-start-btn'
         );
     })();
 </script>

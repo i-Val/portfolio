@@ -942,11 +942,12 @@ body.index #loader-wrapper {
 }
 
 /* ==========================================================================
-   RETRO TECH OS - SHARED SUB-SECTION CHROME (#about, #services, #contact)
+   RETRO TECH OS - SHARED SUB-SECTION CHROME (#about, #services, #work, #contact)
    ========================================================================== */
 
 body.dark.index #about.about-section,
 body.dark.index #services.about-section,
+body.dark.index #work.work-section,
 body.dark.index #contact.contact-section {
     background-color: #0d0f11 !important;
     background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.2px, transparent 1.2px) !important;
@@ -966,6 +967,10 @@ body.dark.index #contact.contact-section {
 #services .retro-ruler-h,
 #services .retro-ruler-v,
 #services .retro-taskbar,
+#work .retro-top-bar,
+#work .retro-ruler-h,
+#work .retro-ruler-v,
+#work .retro-taskbar,
 #contact .retro-top-bar,
 #contact .retro-ruler-h,
 #contact .retro-ruler-v,
@@ -975,6 +980,7 @@ body.dark.index #contact.contact-section {
 
 #about #about-content,
 #services #services-content,
+#work #work-content,
 #contact #contact-content {
     position: relative;
     z-index: 20;
@@ -987,18 +993,21 @@ body.dark.index #contact.contact-section {
 
 #about #about-content.is-wide,
 #services #services-content.is-wide,
+#work #work-content.is-wide,
 #contact #contact-content.is-wide {
     max-width: calc(100vw - 96px);
 }
 
 #about .retro-window.is-collapsed .retro-window-body,
 #services .retro-window.is-collapsed .retro-window-body,
+#work .retro-window.is-collapsed .retro-window-body,
 #contact .retro-window.is-collapsed .retro-window-body {
     display: none;
 }
 
 #about .retro-cmd-line,
 #services .retro-cmd-line,
+#work .retro-cmd-line,
 #contact .retro-cmd-line {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 12px;
@@ -1010,6 +1019,7 @@ body.dark.index #contact.contact-section {
 
 #about .retro-dot-pulse,
 #services .retro-dot-pulse,
+#work .retro-dot-pulse,
 #contact .retro-dot-pulse {
     width: 7px;
     height: 7px;
@@ -1841,5 +1851,255 @@ body.dark #services .retro-empty-msg {
 
     #services .retro-services-cta {
         padding: 16px;
+    }
+}
+
+/* ==========================================================================
+   RETRO TECH OS - PORTFOLIO SECTION STYLES
+   ========================================================================== */
+
+#work .retro-work-window {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+#work .retro-work-body {
+    padding: 30px 36px 34px;
+    background: #0f1113;
+}
+
+body.dark #work .retro-work-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: #ffffff !important;
+    margin: 0 0 26px 0;
+}
+
+body.dark #work .retro-work-heading span {
+    color: #9ca3af !important;
+    font-style: italic;
+}
+
+#work .retro-project-card {
+    background: #13161b;
+    border: 1px solid #2b3038;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#work .retro-project-card:hover {
+    transform: translateY(-3px);
+    border-color: #6b7280;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+#work .retro-project-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #171a1f;
+    border-bottom: 1px solid #2b3038;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+#work .retro-project-id {
+    color: #9ca3af;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#work .retro-project-badge {
+    color: #9ca3af;
+    border: 1px solid #374151;
+    padding: 1px 6px;
+    flex-shrink: 0;
+}
+
+#work .retro-project-featured {
+    color: #4ade80;
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    padding: 1px 6px;
+    flex-shrink: 0;
+}
+
+#work .retro-project-thumb-link {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    background: #090b0d;
+    border-bottom: 1px solid #262b33;
+    aspect-ratio: 16 / 10;
+}
+
+#work .retro-project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+#work .retro-project-card:hover .retro-project-img {
+    transform: scale(1.03);
+}
+
+#work .project-angles-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 0;
+    background-color: rgba(11, 13, 16, 0.9);
+    border: 1px solid #4b5563;
+    color: #f9fafb;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#work .retro-project-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+#work .retro-project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+#work .retro-project-title:hover {
+    color: #4ade80 !important;
+}
+
+#work .retro-project-meta {
+    font-size: 11px;
+    color: #4ade80;
+    letter-spacing: 0.3px;
+}
+
+#work .retro-project-desc {
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: #d1d5db;
+    margin: 0;
+}
+
+#work .retro-project-footer {
+    padding: 12px 16px 16px;
+    border-top: 1px dashed #262b33;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#work .retro-btn-sm {
+    padding: 7px 12px;
+    font-size: 11px;
+}
+
+body.dark #work .retro-empty-msg {
+    font-size: 13px;
+    color: #9ca3af !important;
+    padding: 16px;
+    border: 1px dashed #374151;
+    background: #0b0d10;
+}
+
+/* Retro Pagination */
+#work .portfolio-pagination {
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px dashed #2b3038;
+}
+
+#work .portfolio-pagination .pagination {
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 0;
+}
+
+#work .portfolio-pagination .page-link {
+    background-color: #13161b;
+    border: 1px solid #30363d;
+    color: #e5e7eb;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    border-radius: 0 !important;
+    padding: 6px 12px;
+}
+
+#work .portfolio-pagination .page-link:hover {
+    background-color: #1f242c;
+    border-color: #6b7280;
+    color: #ffffff;
+}
+
+#work .portfolio-pagination .page-item.active .page-link {
+    background-color: #4ade80;
+    border-color: #4ade80;
+    color: #000000;
+    font-weight: 700;
+}
+
+#work .portfolio-pagination .page-item.disabled .page-link {
+    background-color: #0b0d10;
+    border-color: #1f242c;
+    color: #4b5563;
+}
+
+body.dark #work .portfolio-pagination .text-muted {
+    color: #9ca3af !important;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+}
+
+/* Portfolio Responsive */
+@media (max-width: 991px) {
+    #work #work-content {
+        padding: 82px 20px 76px 40px;
+    }
+
+    body.dark #work .retro-work-heading {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 767px) {
+    #work #work-content,
+    #work #work-content.is-wide {
+        max-width: 100%;
+        padding: 48px 12px 62px;
+    }
+
+    #work .retro-work-body {
+        padding: 22px 16px 24px;
+    }
+
+    body.dark #work .retro-work-heading {
+        font-size: 30px;
+        margin-bottom: 18px;
     }
 }

@@ -326,8 +326,8 @@
                         <span class="net-bar"></span>
                     </div>
                     <span class="location-badge">Niger 🇳🇬</span>
-                    <span class="systray-clock" id="systray-clock">16:39</span>
-                    <span class="systray-date d-none d-md-inline" id="systray-date">10/11/2026</span>
+                    <span class="systray-clock js-systray-clock" id="systray-clock">16:39</span>
+                    <span class="systray-date js-systray-date d-none d-md-inline" id="systray-date">10/11/2026</span>
                 </div>
             </div>
 
@@ -340,83 +340,248 @@
     </div>
 
     <div class="section about-section" id="about">
-        <div id="about-content">
-            <div class="heading text-left text-md-center">
-                <h2>about <span>me</span></h2>
+        <!-- Top Status Bar -->
+        <div class="retro-top-bar">
+            <div class="system-status">
+                <span class="retro-dot-pulse"></span>
+                <span>SYSTEM_PROFILE // About_Me.txt // mode: read_only</span>
             </div>
-            <div class="container infos">
-                <div class="row infos-holder align-items-center">
-                    <div class="col-12 col-lg-5">
-                        @php
-                            $aboutPhoto = $profile?->about_image ? Storage::url($profile->about_image) : ($profile?->avatar ? Storage::url($profile->avatar) : asset('assets/images/man.jpg'));
-                        @endphp
-                        <img class="img-fluid d-block photo" src="{{ $aboutPhoto }}" alt="{{ $showName ? ($profile?->name ?? 'Profile photo') : 'Profile photo' }}">
+            <div class="system-commits d-none d-sm-block">
+                modules: {{ $skills->count() }} // verified
+            </div>
+        </div>
+
+        <!-- Horizontal Top Ruler -->
+        <div class="retro-ruler-h d-none d-md-flex">
+            <div class="ruler-ticks">
+                <span class="ruler-tick">0</span>
+                <span class="ruler-tick">40</span>
+                <span class="ruler-tick">80</span>
+                <span class="ruler-tick">120</span>
+                <span class="ruler-tick">160</span>
+                <span class="ruler-tick">200</span>
+                <span class="ruler-tick">240</span>
+                <span class="ruler-tick">280</span>
+                <span class="ruler-tick">320</span>
+                <span class="ruler-tick">360</span>
+                <span class="ruler-tick">400</span>
+                <span class="ruler-tick">440</span>
+                <span class="ruler-tick">480</span>
+            </div>
+        </div>
+
+        <!-- Vertical Left Ruler -->
+        <div class="retro-ruler-v d-none d-md-flex">
+            <span>0</span>
+            <span>20</span>
+            <span>10</span>
+            <span>40</span>
+            <span>80</span>
+        </div>
+
+        <div id="about-content">
+            @php
+                $aboutPhoto = $profile?->about_image ? Storage::url($profile->about_image) : ($profile?->avatar ? Storage::url($profile->avatar) : asset('assets/images/man.jpg'));
+                $aboutLeftItems = array_values(array_filter([
+                    $showBirthdate ? ['icon' => 'cake', 'label' => 'Birthdate', 'value' => $profile?->birthdate?->format('d M Y') ?? 'N/A'] : null,
+                    $showName ? ['icon' => 'person', 'label' => 'Name', 'value' => $profile?->name ?? 'N/A'] : null,
+                    $showHeadline ? ['icon' => 'work', 'label' => 'Headline', 'value' => $profile?->headline ?? 'N/A'] : null,
+                ]));
+                $aboutRightItems = array_values(array_filter([
+                    $showPhone ? ['icon' => 'call', 'label' => 'Phone', 'value' => $profile?->phone ?? 'N/A'] : null,
+                    $showLocation ? ['icon' => 'location_on', 'label' => 'Address', 'value' => $profile?->location ?? 'N/A'] : null,
+                    $showEmail ? ['icon' => 'email', 'label' => 'Email', 'value' => $profile?->email ?? 'N/A'] : null,
+                ]));
+                $specItems = array_merge($aboutLeftItems, $aboutRightItems);
+                $showSkillPercent = $siteProfile?->show_skill_percent ?? true;
+            @endphp
+
+            <!-- About Me Window -->
+            <div class="retro-window retro-about-window" id="about-bio-window">
+                <div class="retro-window-titlebar">
+                    <div class="retro-window-title">
+                        <span>&gt;_ ABOUT_ME.txt</span>
                     </div>
-                    <div class="col-12 col-lg-7">
-                        <p class="m-0">{!! $profile?->about_text ?: ($profile?->bio ?: 'Update your About text from admin to introduce yourself here.') !!}</p>
-                        @php
-                            $aboutLeftItems = array_values(array_filter([
-                                $showBirthdate ? ['icon' => 'cake', 'label' => 'Birthdate', 'value' => $profile?->birthdate?->format('d M Y') ?? 'N/A'] : null,
-                                $showName ? ['icon' => 'person', 'label' => 'Name', 'value' => $profile?->name ?? 'N/A'] : null,
-                                $showHeadline ? ['icon' => 'work', 'label' => 'Headline', 'value' => $profile?->headline ?? 'N/A'] : null,
-                            ]));
-                            $aboutRightItems = array_values(array_filter([
-                                $showPhone ? ['icon' => 'call', 'label' => 'Phone', 'value' => $profile?->phone ?? 'N/A'] : null,
-                                $showLocation ? ['icon' => 'location_on', 'label' => 'Address', 'value' => $profile?->location ?? 'N/A'] : null,
-                                $showEmail ? ['icon' => 'email', 'label' => 'Email', 'value' => $profile?->email ?? 'N/A'] : null,
-                            ]));
-                        @endphp
-                        @if(!empty($aboutLeftItems) || !empty($aboutRightItems))
-                            <div class="row text-nowrap">
-                                @foreach([$aboutLeftItems, $aboutRightItems] as $colIndex => $columnItems)
-                                    @if(!empty($columnItems))
-                                        <div class="d-flex col-12 col-sm-6 personal-list-container personal-list-container-{{ $colIndex + 1 }}">
-                                            <ul class="list-unstyled personal-info w-100">
-                                                @foreach($columnItems as $infoItem)
-                                                    <li><p><span class="material-icons">{{ $infoItem['icon'] }}</span><span>{{ $infoItem['label'] }} : </span>{{ $infoItem['value'] }}</p></li>
-                                                @endforeach
-                                            </ul>
-                                        </div>
-                                    @endif
-                                @endforeach
-                            </div>
-                        @endif
-                        @if($profile?->resume_url)
-                            <a href="{{ $profile->resume_url }}" class="btn main-btn" target="_blank" rel="noopener"><span>download my cv</span></a>
-                        @endif
+                    <div class="retro-window-controls">
+                        <button type="button" class="retro-win-btn" id="about-bio-min" aria-label="Minimize">_</button>
+                        <button type="button" class="retro-win-btn" id="about-bio-max" aria-label="Maximize">□</button>
+                        <button type="button" class="retro-win-btn" id="about-bio-close" aria-label="Close">✕</button>
                     </div>
                 </div>
-            </div>
 
-            <div class="container skills mt-5">
-                <div class="row">
-                    <div class="col-12">
-                        <h4 class="subtitle text-center">My skills</h4>
+                <div class="retro-window-body retro-about-body">
+                    <span class="retro-corner-cross tl">+</span>
+                    <span class="retro-corner-cross tr">+</span>
+                    <span class="retro-corner-cross bl">+</span>
+                    <span class="retro-corner-cross br">+</span>
+
+                    <div class="retro-meta-row">
+                        <div class="status-badge">
+                            <span class="status-dot"></span>
+                            <span>[ FILE: /home/guest/About_Me.txt // UTF-8 ]</span>
+                        </div>
+                        <div class="role-label">
+                            {{ $showHeadline && $profile?->headline ? $profile->headline : 'Software Engineer // Systems & Scalable Web' }}
+                        </div>
                     </div>
-                    @php
-                        $showSkillPercent = $siteProfile?->show_skill_percent ?? true;
-                    @endphp
-                    @forelse($skills as $skill)
-                        @php $pct = max(0, min(100, (int) $skill->percent)); @endphp
-                        <div class="col-12 col-sm-6 col-lg-3 mb-4">
-                            <div class="card h-100">
-                                <div class="card-body text-center">
-                                    @if($skill->icon)
-                                        <img src="{{ Storage::url($skill->icon) }}" alt="{{ $skill->title }}" style="height: 52px; width: 52px; object-fit: contain;">
-                                    @endif
-                                    <div class="mt-3 fw-semibold">{{ $skill->title }}</div>
-                                    @if($showSkillPercent)
-                                        <div class="text-muted mt-1">{{ $pct }}%</div>
+
+                    <div class="retro-cmd-line">C:\USER&gt; cat about_me.txt --verbose</div>
+                    <h2 class="retro-about-heading">About <span>Me.</span></h2>
+
+                    <div class="row g-4 align-items-start">
+                        <div class="col-12 col-lg-5">
+                            <div class="retro-img-frame">
+                                <div class="retro-img-bar">
+                                    <span>IMG_VIEWER // subject_01.jpg</span>
+                                    <span class="retro-img-tag">[24-BIT]</span>
+                                </div>
+                                <div class="retro-img-viewport">
+                                    <img class="img-fluid d-block retro-about-photo" src="{{ $aboutPhoto }}" alt="{{ $showName ? ($profile?->name ?? 'Profile photo') : 'Profile photo' }}">
+                                </div>
+                                <div class="retro-img-footer">
+                                    <span class="retro-img-status">
+                                        <span class="retro-dot-pulse"></span>
+                                        <span>STATUS: ONLINE</span>
+                                    </span>
+                                    @if($showLocation && $profile?->location)
+                                        <span class="retro-img-loc">{{ $profile->location }}</span>
                                     @endif
                                 </div>
                             </div>
                         </div>
-                    @empty
-                        <div class="col-12">
-                            <p class="text-center">No skills available yet.</p>
+
+                        <div class="col-12 col-lg-7">
+                            <div class="retro-about-bio">
+                                {!! $profile?->about_text ?: ($profile?->bio ?: 'Update your About text from admin to introduce yourself here.') !!}
+                            </div>
+
+                            @if(!empty($specItems))
+                                <div class="retro-specs-grid">
+                                    @foreach($specItems as $infoItem)
+                                        <div class="retro-spec-item">
+                                            <span class="material-icons retro-spec-icon">{{ $infoItem['icon'] }}</span>
+                                            <div class="retro-spec-content">
+                                                <span class="retro-spec-label">{{ $infoItem['label'] }}</span>
+                                                <span class="retro-spec-value">{{ $infoItem['value'] }}</span>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @endif
+
+                            <div class="retro-actions">
+                                @if($profile?->resume_url)
+                                    <a href="{{ $profile->resume_url }}" class="btn-retro-beveled" target="_blank" rel="noopener">[ DOWNLOAD_CV.pdf ]</a>
+                                @endif
+                                <a href="#work" class="btn-retro-outline link-page">[ EXPLORE PROJECTS.sh ]</a>
+                                <a href="#contact" class="btn-retro-outline link-page">[ GET_IN_TOUCH.exe ]</a>
+                            </div>
                         </div>
-                    @endforelse
+                    </div>
                 </div>
+            </div>
+
+            <!-- Skills Matrix Window -->
+            <div class="retro-window retro-skills-window" id="about-skills-window">
+                <div class="retro-window-titlebar">
+                    <div class="retro-window-title">
+                        <span>&gt;_ SKILLS_MATRIX.cfg</span>
+                    </div>
+                    <div class="retro-window-controls">
+                        <button type="button" class="retro-win-btn" id="about-skills-min" aria-label="Minimize">_</button>
+                        <button type="button" class="retro-win-btn" id="about-skills-max" aria-label="Maximize">□</button>
+                    </div>
+                </div>
+
+                <div class="retro-window-body retro-skills-body">
+                    <span class="retro-corner-cross tl">+</span>
+                    <span class="retro-corner-cross tr">+</span>
+                    <span class="retro-corner-cross bl">+</span>
+                    <span class="retro-corner-cross br">+</span>
+
+                    <div class="retro-meta-row">
+                        <div class="status-badge">
+                            <span class="status-dot"></span>
+                            <span>[ MODULES: {{ $skills->count() }} LOADED // KERNEL: ACTIVE ]</span>
+                        </div>
+                        <div class="role-label">
+                            SYS_SCAN // {{ $showSkillPercent ? 'METRICS: VISIBLE' : 'METRICS: HIDDEN' }}
+                        </div>
+                    </div>
+
+                    <div class="retro-cmd-line">C:\USER&gt; ./inspect-skills --all</div>
+                    <h3 class="retro-skills-heading">My <span>Skills.</span></h3>
+
+                    <div class="row g-3">
+                        @forelse($skills as $index => $skill)
+                            @php $pct = max(0, min(100, (int) $skill->percent)); @endphp
+                            <div class="col-12 col-sm-6 col-lg-3">
+                                <div class="retro-skill-card h-100">
+                                    <div class="retro-skill-card-head">
+                                        <span class="retro-skill-id">MOD_{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                                        @if($showSkillPercent)
+                                            <span class="retro-skill-pct">{{ $pct }}%</span>
+                                        @endif
+                                    </div>
+                                    <div class="retro-skill-main">
+                                        <div class="retro-skill-icon-box">
+                                            @if($skill->icon)
+                                                <img src="{{ Storage::url($skill->icon) }}" alt="{{ $skill->title }}" class="retro-skill-icon">
+                                            @else
+                                                <span class="retro-skill-fallback">&gt;_</span>
+                                            @endif
+                                        </div>
+                                        <div class="retro-skill-title">{{ $skill->title }}</div>
+                                    </div>
+                                    @if($showSkillPercent)
+                                        <div class="retro-skill-bar" aria-label="{{ $skill->title }} {{ $pct }}%">
+                                            <span class="retro-skill-bar-fill" style="width: {{ $pct }}%;"></span>
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+                        @empty
+                            <div class="col-12">
+                                <p class="retro-empty-msg mb-0">[WARN] No skills available yet.</p>
+                            </div>
+                        @endforelse
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Retro Win95 Taskbar -->
+        <div class="retro-taskbar">
+            <div class="retro-taskbar-left">
+                <a href="#home" class="retro-start-btn link-page" title="Return to Desktop" style="text-decoration: none;">
+                    <svg class="retro-start-flag" viewBox="0 0 16 16" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="1" y="2" width="6" height="5" fill="#ef4444"/>
+                        <rect x="8" y="1" width="6" height="5" fill="#22c55e"/>
+                        <rect x="2" y="8" width="6" height="5" fill="#3b82f6"/>
+                        <rect x="9" y="7" width="6" height="5" fill="#eab308"/>
+                    </svg>
+                    <span>Desktop</span>
+                </a>
+                <button type="button" class="retro-task-btn is-active" id="about-taskbar-bio-btn">
+                    <span>[📄 About_Me.txt]</span>
+                </button>
+                <button type="button" class="retro-task-btn is-active" id="about-taskbar-skills-btn">
+                    <span>[⚙ Skills_Matrix.cfg]</span>
+                </button>
+                <a href="#work" class="retro-task-btn link-page d-none d-md-inline-flex">
+                    <span>[🗔 Portfolio.exe]</span>
+                </a>
+            </div>
+            <div class="retro-systray">
+                <div class="net-bars" title="Connection: Optimal">
+                    <span class="net-bar"></span>
+                    <span class="net-bar"></span>
+                    <span class="net-bar"></span>
+                    <span class="net-bar"></span>
+                </div>
+                <span class="location-badge">READ_ONLY</span>
+                <span class="systray-clock js-systray-clock">16:39</span>
+                <span class="systray-date js-systray-date d-none d-md-inline">10/11/2026</span>
             </div>
         </div>
     </div>
@@ -758,18 +923,18 @@
             var now = new Date();
             var hours = String(now.getHours()).padStart(2, '0');
             var minutes = String(now.getMinutes()).padStart(2, '0');
-            var clockEl = document.getElementById('systray-clock');
-            if (clockEl) {
-                clockEl.textContent = hours + ':' + minutes;
-            }
+            var timeStr = hours + ':' + minutes;
+            document.querySelectorAll('.js-systray-clock').forEach(function (el) {
+                el.textContent = timeStr;
+            });
 
             var day = String(now.getDate()).padStart(2, '0');
             var month = String(now.getMonth() + 1).padStart(2, '0');
             var year = now.getFullYear();
-            var dateEl = document.getElementById('systray-date');
-            if (dateEl) {
-                dateEl.textContent = day + '/' + month + '/' + year;
-            }
+            var dateStr = day + '/' + month + '/' + year;
+            document.querySelectorAll('.js-systray-date').forEach(function (el) {
+                el.textContent = dateStr;
+            });
         }
         updateSystrayClock();
         setInterval(updateSystrayClock, 1000);
@@ -1035,6 +1200,59 @@
         if (trashIcon) {
             trashIcon.addEventListener('click', function () {
                 showRetroToast('RECYCLE_BIN // 0 items // Memory is clean.');
+            });
+        }
+
+        // About Section Retro Window Controls
+        var aboutContent = document.getElementById('about-content');
+        var aboutWindows = [
+            { winId: 'about-bio-window', minId: 'about-bio-min', maxId: 'about-bio-max', tabId: 'about-taskbar-bio-btn' },
+            { winId: 'about-skills-window', minId: 'about-skills-min', maxId: 'about-skills-max', tabId: 'about-taskbar-skills-btn' }
+        ];
+
+        aboutWindows.forEach(function (cfg) {
+            var winEl = document.getElementById(cfg.winId);
+            var minEl = document.getElementById(cfg.minId);
+            var maxEl = document.getElementById(cfg.maxId);
+            var tabEl = document.getElementById(cfg.tabId);
+            if (!winEl) return;
+
+            if (minEl) {
+                minEl.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var collapsed = winEl.classList.toggle('is-collapsed');
+                    if (tabEl) tabEl.classList.toggle('is-active', !collapsed);
+                });
+            }
+
+            if (tabEl) {
+                tabEl.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    if (winEl.classList.contains('is-collapsed')) {
+                        winEl.classList.remove('is-collapsed');
+                        tabEl.classList.add('is-active');
+                    }
+                    winEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            }
+
+            if (maxEl && aboutContent) {
+                maxEl.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var isWide = aboutContent.classList.toggle('is-wide');
+                    document.querySelectorAll('#about-bio-max, #about-skills-max').forEach(function (btn) {
+                        btn.textContent = isWide ? '❐' : '□';
+                    });
+                });
+            }
+        });
+
+        var aboutBioClose = document.getElementById('about-bio-close');
+        if (aboutBioClose) {
+            aboutBioClose.addEventListener('click', function (e) {
+                e.preventDefault();
+                var homeTrigger = document.querySelector('#about .retro-start-btn');
+                if (homeTrigger) homeTrigger.click();
             });
         }
     })();

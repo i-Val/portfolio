@@ -1335,3 +1335,346 @@ body.dark #about .retro-empty-msg {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================================================
+   RETRO TECH OS - CONTACT SECTION STYLES
+   ========================================================================== */
+
+body.dark.index #contact.contact-section {
+    background-color: #0d0f11 !important;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.2px, transparent 1.2px) !important;
+    background-size: 20px 20px !important;
+    font-family: 'IBM Plex Mono', monospace;
+    min-height: 100vh;
+    position: relative;
+    padding: 0;
+    color: #e5e7eb;
+}
+
+#contact .retro-top-bar,
+#contact .retro-ruler-h,
+#contact .retro-ruler-v,
+#contact .retro-taskbar {
+    position: fixed;
+}
+
+#contact #contact-content {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 86px 28px 84px 48px;
+    transition: max-width 0.25s ease;
+}
+
+#contact #contact-content.is-wide {
+    max-width: calc(100vw - 96px);
+}
+
+#contact .retro-contact-window {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+#contact .retro-window.is-collapsed .retro-window-body {
+    display: none;
+}
+
+#contact .retro-contact-body {
+    padding: 30px 36px 34px;
+    background: #0f1113;
+}
+
+#contact .retro-cmd-line {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: #4ade80;
+    margin-bottom: 10px;
+    letter-spacing: 0.4px;
+}
+
+body.dark #contact .retro-contact-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: #ffffff !important;
+    margin: 0 0 26px 0;
+}
+
+body.dark #contact .retro-contact-heading span {
+    color: #9ca3af !important;
+    font-style: italic;
+}
+
+/* Direct Channel Cards */
+#contact .retro-comm-card {
+    background: #13161b;
+    border: 1px solid #2b3038;
+    padding: 14px 16px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+#contact .retro-comm-card:hover {
+    border-color: #6b7280;
+    background: #171b21;
+    transform: translateY(-2px);
+}
+
+#contact .retro-comm-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 700;
+    color: #6b7280;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+#contact .retro-comm-card-head .retro-comm-badge {
+    color: #4ade80;
+}
+
+#contact .retro-comm-card-body {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#contact .retro-comm-card-icon {
+    width: 34px;
+    height: 34px;
+    background: #0b0d10;
+    border: 1px solid #2a2f37;
+    color: #4ade80;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+#contact .retro-comm-card-value {
+    font-size: 13px;
+    color: #f3f4f6;
+    font-weight: 500;
+    word-break: break-word;
+}
+
+#contact .retro-comm-divider {
+    height: 1px;
+    border-top: 1px dashed #2b3038;
+    margin: 24px 0;
+}
+
+/* Left Uplink Panel */
+#contact .retro-comm-panel {
+    background: #13161b;
+    border: 1px solid #2b3038;
+    border-left: 3px solid #4ade80;
+    padding: 20px;
+}
+
+#contact .retro-comm-panel-tag {
+    font-size: 10px;
+    font-weight: 700;
+    color: #4ade80;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+body.dark #contact .retro-comm-panel h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: #ffffff !important;
+    margin: 0 0 12px 0;
+}
+
+body.dark #contact .retro-comm-panel p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #d1d5db !important;
+    margin-bottom: 16px;
+}
+
+#contact .retro-comm-status-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 11.5px;
+    color: #9ca3af;
+}
+
+#contact .retro-comm-status-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+#contact .retro-comm-status-ok {
+    color: #22c55e;
+    font-weight: 700;
+}
+
+#contact .retro-comm-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px dashed #2b3038;
+}
+
+#contact .retro-social-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #d1d5db !important;
+    background: #0b0d10;
+    border: 1px solid #30363d;
+    text-decoration: none !important;
+    transition: all 0.15s ease;
+}
+
+#contact .retro-social-chip:hover {
+    background: #ffffff;
+    color: #000000 !important;
+    border-color: #ffffff;
+}
+
+/* Form Composer */
+#contact .retro-comm-form-box {
+    background: #0b0d10;
+    border: 1px solid #2b3038;
+    padding: 22px;
+}
+
+#contact .retro-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#contact .retro-field-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #9ca3af;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+#contact .retro-field-label .req {
+    color: #4ade80;
+}
+
+body.dark #contact .contactform input[type="text"],
+body.dark #contact .contactform input[type="email"],
+body.dark #contact .contactform textarea {
+    width: 100%;
+    background-color: #13161b !important;
+    border: 1px solid #30363d !important;
+    border-radius: 0 !important;
+    color: #f9fafb !important;
+    font-family: 'IBM Plex Mono', monospace !important;
+    font-size: 13px !important;
+    padding: 11px 14px !important;
+    margin: 0 !important;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+body.dark #contact .contactform textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+body.dark #contact .contactform input[type="text"]:focus,
+body.dark #contact .contactform input[type="email"]:focus,
+body.dark #contact .contactform textarea:focus {
+    background-color: #171b21 !important;
+    border-color: #4ade80 !important;
+    box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.25) !important;
+    outline: none !important;
+}
+
+body.dark #contact .contactform ::placeholder {
+    color: #6b7280 !important;
+    opacity: 1;
+}
+
+#contact .retro-alert {
+    border-radius: 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+}
+
+#contact .retro-alert.alert-success {
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid #10b981;
+    color: #6ee7b7;
+}
+
+#contact .retro-alert.alert-danger {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid #ef4444;
+    color: #fca5a5;
+}
+
+#contact .retro-dot-pulse {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #10b981;
+    box-shadow: 0 0 8px #10b981;
+    display: inline-block;
+    animation: retro-pulse 2s infinite ease-in-out;
+}
+
+/* Contact Responsive */
+@media (max-width: 991px) {
+    #contact #contact-content {
+        padding: 82px 20px 76px 40px;
+    }
+
+    body.dark #contact .retro-contact-heading {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 767px) {
+    #contact #contact-content,
+    #contact #contact-content.is-wide {
+        max-width: 100%;
+        padding: 48px 12px 62px;
+    }
+
+    #contact .retro-contact-body {
+        padding: 22px 16px 24px;
+    }
+
+    #contact .retro-comm-form-box {
+        padding: 16px;
+    }
+
+    body.dark #contact .retro-contact-heading {
+        font-size: 30px;
+        margin-bottom: 18px;
+    }
+}

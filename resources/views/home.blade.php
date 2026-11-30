@@ -681,64 +681,219 @@
     </div>
 
     <div class="section contact-section" id="contact">
-        <div id="contact-content">
-            <div class="heading text-left text-md-center">
-                <h2>get <span>in touch</span></h2>
+        <!-- Top Status Bar -->
+        <div class="retro-top-bar">
+            <div class="system-status">
+                <span class="retro-dot-pulse"></span>
+                <span>COMM_TERMINAL // Contact.lnk // channel: encrypted</span>
             </div>
-            <div class="container">
-                @php
-                    $contactBoxes = array_values(array_filter([
-                        $showPhone ? ['icon' => 'call', 'value' => $profile?->phone ?? 'N/A'] : null,
-                        $showEmail ? ['icon' => 'email', 'value' => $profile?->email ?? 'N/A'] : null,
-                        $showLocation ? ['icon' => 'location_on', 'value' => $profile?->location ?? 'N/A'] : null,
-                    ]));
-                    $contactColClass = match (count($contactBoxes)) {
-                        1 => 'col-12',
-                        2 => 'col-12 col-lg-6',
-                        default => 'col-12 col-lg-4',
-                    };
-                @endphp
-                @if(!empty($contactBoxes))
-                    <div class="row boxes">
-                        @foreach($contactBoxes as $box)
-                            <div class="{{ $contactColClass }}">
-                                <div class="box {{ $loop->last ? 'last-box' : '' }}">
-                                    <span class="material-icons">{{ $box['icon'] }}</span>
-                                    <p>{{ $box['value'] }}</p>
-                                </div>
-                            </div>
-                        @endforeach
+            <div class="system-commits d-none d-sm-block">
+                protocol: SMTP_RELAY // ready
+            </div>
+        </div>
+
+        <!-- Horizontal Top Ruler -->
+        <div class="retro-ruler-h d-none d-md-flex">
+            <div class="ruler-ticks">
+                <span class="ruler-tick">0</span>
+                <span class="ruler-tick">40</span>
+                <span class="ruler-tick">80</span>
+                <span class="ruler-tick">120</span>
+                <span class="ruler-tick">160</span>
+                <span class="ruler-tick">200</span>
+                <span class="ruler-tick">240</span>
+                <span class="ruler-tick">280</span>
+                <span class="ruler-tick">320</span>
+                <span class="ruler-tick">360</span>
+                <span class="ruler-tick">400</span>
+                <span class="ruler-tick">440</span>
+                <span class="ruler-tick">480</span>
+            </div>
+        </div>
+
+        <!-- Vertical Left Ruler -->
+        <div class="retro-ruler-v d-none d-md-flex">
+            <span>0</span>
+            <span>20</span>
+            <span>10</span>
+            <span>40</span>
+            <span>80</span>
+        </div>
+
+        <div id="contact-content">
+            @php
+                $contactBoxes = array_values(array_filter([
+                    $showPhone ? ['icon' => 'call', 'label' => 'PHONE_LINE', 'value' => $profile?->phone ?? 'N/A'] : null,
+                    $showEmail ? ['icon' => 'email', 'label' => 'SMTP_ADDR', 'value' => $profile?->email ?? 'N/A'] : null,
+                    $showLocation ? ['icon' => 'location_on', 'label' => 'NODE_LOC', 'value' => $profile?->location ?? 'N/A'] : null,
+                ]));
+                $contactColClass = match (count($contactBoxes)) {
+                    1 => 'col-12',
+                    2 => 'col-12 col-md-6',
+                    default => 'col-12 col-md-4',
+                };
+                $contactSocials = array_values(array_filter([
+                    $profile?->github_url ? ['label' => 'GITHUB', 'url' => $profile->github_url] : null,
+                    $profile?->linkedin_url ? ['label' => 'LINKEDIN', 'url' => $profile->linkedin_url] : null,
+                    $profile?->twitter_url ? ['label' => 'X / TWITTER', 'url' => $profile->twitter_url] : null,
+                ]));
+            @endphp
+
+            <div class="retro-window retro-contact-window" id="contact-window">
+                <div class="retro-window-titlebar">
+                    <div class="retro-window-title">
+                        <span>&gt;_ CONTACT_DISPATCH.exe</span>
                     </div>
-                    <div class="separator"></div>
-                @endif
-                <div class="row">
-                    <div class="col-12 col-lg-4 leftside">
-                        <div>
-                            <h4 class="mb-0">send me an email</h4>
-                            <p>Feel free to get in touch with me. I am always open to discussing new projects or creative ideas.</p>
-                        </div>
-                    </div>
-                    <div class="col-12 col-lg-8">
-                        <div id="contact-success" class="alert alert-success d-none"></div>
-                        <div id="contact-errors" class="alert alert-danger d-none"></div>
-                        @if(session('status'))
-                            <div class="alert alert-success">{{ session('status') }}</div>
-                        @endif
-                        @if($errors->any())
-                            <div class="alert alert-danger"><ul class="mb-0">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
-                        @endif
-                        <form class="formcontact" method="post" action="{{ route('contact.submit', [], false) }}">
-                            @csrf
-                            <div class="row contactform">
-                                <div class="col-12 col-md-4"><input type="text" name="name" placeholder="YOUR NAME" autocomplete="off" value="{{ old('name') }}" required></div>
-                                <div class="col-12 col-md-4"><input type="text" name="subject" placeholder="SUBJECT" autocomplete="off" value="{{ old('subject') }}"></div>
-                                <div class="col-12 col-md-4"><input type="email" name="email" placeholder="YOUR EMAIL" autocomplete="off" value="{{ old('email') }}" required></div>
-                                <div class="col-12"><textarea name="message" placeholder="YOUR MESSAGE" required>{{ old('message') }}</textarea></div>
-                                <div class="col-12"><button type="submit" class="btn main-btn"><span>Send Message</span></button></div>
-                            </div>
-                        </form>
+                    <div class="retro-window-controls">
+                        <button type="button" class="retro-win-btn" id="contact-win-min" aria-label="Minimize">_</button>
+                        <button type="button" class="retro-win-btn" id="contact-win-max" aria-label="Maximize">□</button>
+                        <button type="button" class="retro-win-btn" id="contact-win-close" aria-label="Close">✕</button>
                     </div>
                 </div>
+
+                <div class="retro-window-body retro-contact-body">
+                    <span class="retro-corner-cross tl">+</span>
+                    <span class="retro-corner-cross tr">+</span>
+                    <span class="retro-corner-cross bl">+</span>
+                    <span class="retro-corner-cross br">+</span>
+
+                    <div class="retro-meta-row">
+                        <div class="status-badge">
+                            <span class="status-dot"></span>
+                            <span>[ ENDPOINT: /contact/dispatch // TLS 1.3 ]</span>
+                        </div>
+                        <div class="role-label">
+                            RESPONSE_SLA // &lt; 24H
+                        </div>
+                    </div>
+
+                    <div class="retro-cmd-line">C:\USER&gt; ./open-comm-link --interactive</div>
+                    <h2 class="retro-contact-heading">Get In <span>Touch.</span></h2>
+
+                    @if(!empty($contactBoxes))
+                        <div class="row g-3">
+                            @foreach($contactBoxes as $index => $box)
+                                <div class="{{ $contactColClass }}">
+                                    <div class="retro-comm-card">
+                                        <div class="retro-comm-card-head">
+                                            <span>CH_0{{ $index + 1 }} // {{ $box['label'] }}</span>
+                                            <span class="retro-comm-badge">[ACTIVE]</span>
+                                        </div>
+                                        <div class="retro-comm-card-body">
+                                            <span class="material-icons retro-comm-card-icon">{{ $box['icon'] }}</span>
+                                            <span class="retro-comm-card-value">{{ $box['value'] }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                        <div class="retro-comm-divider"></div>
+                    @endif
+
+                    <div class="row g-4 align-items-start">
+                        <div class="col-12 col-lg-4">
+                            <div class="retro-comm-panel">
+                                <div class="retro-comm-panel-tag">TRANSMISSION_INFO // README</div>
+                                <h4>Send a Message</h4>
+                                <p>Feel free to get in touch with me. I am always open to discussing new projects, engineering work, or creative ideas.</p>
+                                <ul class="retro-comm-status-list">
+                                    <li><span class="retro-comm-status-ok">[OK]</span> Direct inbox delivery</li>
+                                    <li><span class="retro-comm-status-ok">[OK]</span> CSRF-protected payload</li>
+                                    <li><span class="retro-comm-status-ok">[OK]</span> Remote &amp; async friendly</li>
+                                </ul>
+                                @if(!empty($contactSocials))
+                                    <div class="retro-comm-socials">
+                                        @foreach($contactSocials as $social)
+                                            <a href="{{ $social['url'] }}" class="retro-social-chip" target="_blank" rel="noopener">[ {{ $social['label'] }} ↗ ]</a>
+                                        @endforeach
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-8">
+                            <div class="retro-comm-form-box">
+                                <div id="contact-success" class="alert alert-success retro-alert d-none"></div>
+                                <div id="contact-errors" class="alert alert-danger retro-alert d-none"></div>
+                                @if(session('status'))
+                                    <div class="alert alert-success retro-alert">{{ session('status') }}</div>
+                                @endif
+                                @if($errors->any())
+                                    <div class="alert alert-danger retro-alert"><ul class="mb-0">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
+                                @endif
+
+                                <form class="formcontact" method="post" action="{{ route('contact.submit', [], false) }}">
+                                    @csrf
+                                    <div class="row g-3 contactform">
+                                        <div class="col-12 col-md-4">
+                                            <div class="retro-field-group">
+                                                <label class="retro-field-label" for="contact-name">SENDER_NAME <span class="req">*</span></label>
+                                                <input id="contact-name" type="text" name="name" placeholder="YOUR NAME" autocomplete="off" value="{{ old('name') }}" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <div class="retro-field-group">
+                                                <label class="retro-field-label" for="contact-subject">SUBJECT_LINE</label>
+                                                <input id="contact-subject" type="text" name="subject" placeholder="SUBJECT" autocomplete="off" value="{{ old('subject') }}">
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-4">
+                                            <div class="retro-field-group">
+                                                <label class="retro-field-label" for="contact-email">RETURN_EMAIL <span class="req">*</span></label>
+                                                <input id="contact-email" type="email" name="email" placeholder="YOUR EMAIL" autocomplete="off" value="{{ old('email') }}" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="retro-field-group">
+                                                <label class="retro-field-label" for="contact-message">PAYLOAD_MESSAGE <span class="req">*</span></label>
+                                                <textarea id="contact-message" name="message" placeholder="WRITE YOUR MESSAGE..." required>{{ old('message') }}</textarea>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-3 pt-1">
+                                            <button type="submit" class="btn-retro-beveled">[ SEND_MESSAGE.exe ]</button>
+                                            <span class="retro-field-label">STATUS: STANDBY</span>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Retro Win95 Taskbar -->
+        <div class="retro-taskbar">
+            <div class="retro-taskbar-left">
+                <a href="#home" class="retro-start-btn link-page" title="Return to Desktop" style="text-decoration: none;">
+                    <svg class="retro-start-flag" viewBox="0 0 16 16" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="1" y="2" width="6" height="5" fill="#ef4444"/>
+                        <rect x="8" y="1" width="6" height="5" fill="#22c55e"/>
+                        <rect x="2" y="8" width="6" height="5" fill="#3b82f6"/>
+                        <rect x="9" y="7" width="6" height="5" fill="#eab308"/>
+                    </svg>
+                    <span>Desktop</span>
+                </a>
+                <button type="button" class="retro-task-btn is-active" id="contact-taskbar-btn">
+                    <span>[✉ Contact.lnk]</span>
+                </button>
+                <a href="#about" class="retro-task-btn link-page d-none d-md-inline-flex">
+                    <span>[📄 About_Me.txt]</span>
+                </a>
+                <a href="#work" class="retro-task-btn link-page d-none d-md-inline-flex">
+                    <span>[🗔 Portfolio.exe]</span>
+                </a>
+            </div>
+            <div class="retro-systray">
+                <div class="net-bars" title="Connection: Optimal">
+                    <span class="net-bar"></span>
+                    <span class="net-bar"></span>
+                    <span class="net-bar"></span>
+                    <span class="net-bar"></span>
+                </div>
+                <span class="location-badge">UPLINK_OK</span>
+                <span class="systray-clock js-systray-clock">16:39</span>
+                <span class="systray-date js-systray-date d-none d-md-inline">10/11/2026</span>
             </div>
         </div>
     </div>
@@ -1203,58 +1358,77 @@
             });
         }
 
-        // About Section Retro Window Controls
-        var aboutContent = document.getElementById('about-content');
-        var aboutWindows = [
-            { winId: 'about-bio-window', minId: 'about-bio-min', maxId: 'about-bio-max', tabId: 'about-taskbar-bio-btn' },
-            { winId: 'about-skills-window', minId: 'about-skills-min', maxId: 'about-skills-max', tabId: 'about-taskbar-skills-btn' }
-        ];
+        // Sub-section Retro Window Controls (About & Contact)
+        function bindRetroSectionWindows(containerId, configs, maxSelector, closeBtnId, homeSelector) {
+            var containerEl = document.getElementById(containerId);
 
-        aboutWindows.forEach(function (cfg) {
-            var winEl = document.getElementById(cfg.winId);
-            var minEl = document.getElementById(cfg.minId);
-            var maxEl = document.getElementById(cfg.maxId);
-            var tabEl = document.getElementById(cfg.tabId);
-            if (!winEl) return;
+            configs.forEach(function (cfg) {
+                var winEl = document.getElementById(cfg.winId);
+                var minEl = document.getElementById(cfg.minId);
+                var maxEl = document.getElementById(cfg.maxId);
+                var tabEl = document.getElementById(cfg.tabId);
+                if (!winEl) return;
 
-            if (minEl) {
-                minEl.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    var collapsed = winEl.classList.toggle('is-collapsed');
-                    if (tabEl) tabEl.classList.toggle('is-active', !collapsed);
-                });
-            }
-
-            if (tabEl) {
-                tabEl.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    if (winEl.classList.contains('is-collapsed')) {
-                        winEl.classList.remove('is-collapsed');
-                        tabEl.classList.add('is-active');
-                    }
-                    winEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                });
-            }
-
-            if (maxEl && aboutContent) {
-                maxEl.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    var isWide = aboutContent.classList.toggle('is-wide');
-                    document.querySelectorAll('#about-bio-max, #about-skills-max').forEach(function (btn) {
-                        btn.textContent = isWide ? '❐' : '□';
+                if (minEl) {
+                    minEl.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        var collapsed = winEl.classList.toggle('is-collapsed');
+                        if (tabEl) tabEl.classList.toggle('is-active', !collapsed);
                     });
+                }
+
+                if (tabEl) {
+                    tabEl.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        if (winEl.classList.contains('is-collapsed')) {
+                            winEl.classList.remove('is-collapsed');
+                            tabEl.classList.add('is-active');
+                        }
+                        winEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+                }
+
+                if (maxEl && containerEl) {
+                    maxEl.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        var isWide = containerEl.classList.toggle('is-wide');
+                        document.querySelectorAll(maxSelector).forEach(function (btn) {
+                            btn.textContent = isWide ? '❐' : '□';
+                        });
+                    });
+                }
+            });
+
+            var closeEl = closeBtnId ? document.getElementById(closeBtnId) : null;
+            if (closeEl) {
+                closeEl.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var homeTrigger = document.querySelector(homeSelector);
+                    if (homeTrigger) homeTrigger.click();
                 });
             }
-        });
-
-        var aboutBioClose = document.getElementById('about-bio-close');
-        if (aboutBioClose) {
-            aboutBioClose.addEventListener('click', function (e) {
-                e.preventDefault();
-                var homeTrigger = document.querySelector('#about .retro-start-btn');
-                if (homeTrigger) homeTrigger.click();
-            });
         }
+
+        bindRetroSectionWindows(
+            'about-content',
+            [
+                { winId: 'about-bio-window', minId: 'about-bio-min', maxId: 'about-bio-max', tabId: 'about-taskbar-bio-btn' },
+                { winId: 'about-skills-window', minId: 'about-skills-min', maxId: 'about-skills-max', tabId: 'about-taskbar-skills-btn' }
+            ],
+            '#about-bio-max, #about-skills-max',
+            'about-bio-close',
+            '#about .retro-start-btn'
+        );
+
+        bindRetroSectionWindows(
+            'contact-content',
+            [
+                { winId: 'contact-window', minId: 'contact-win-min', maxId: 'contact-win-max', tabId: 'contact-taskbar-btn' }
+            ],
+            '#contact-win-max',
+            'contact-win-close',
+            '#contact .retro-start-btn'
+        );
     })();
 </script>
 </body>

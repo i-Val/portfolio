@@ -587,28 +587,156 @@
     </div>
 
     <div class="section about-section" id="services">
-        <div id="services-content">
-            <div class="heading text-left text-md-center">
-                <h2>my <span>services</span></h2>
+        <!-- Top Status Bar -->
+        <div class="retro-top-bar">
+            <div class="system-status">
+                <span class="retro-dot-pulse"></span>
+                <span>SERVICE_DAEMON // Services.dir // status: online</span>
             </div>
-            <div class="container skills">
-                <div class="row">
-                    @forelse($services as $service)
-                        <div class="col-12 col-md-6 mb-4">
-                            <div class="resume-item item">
-                                <div class="d-flex align-items-center justify-content-between">
-                                    <h5 class="mb-0">{{ $service->title }}</h5>
-                                    @if($service->icon)<h6 class="mb-0"><i class="{{ $service->icon }}"></i></h6>@endif
-                                </div>
-                                <p>{{ $service->description }}</p>
-                            </div>
-                        </div>
-                    @empty
-                        <div class="col-12">
-                            <p class="text-center">No services available yet.</p>
-                        </div>
-                    @endforelse
+            <div class="system-commits d-none d-sm-block">
+                active_units: {{ $services->count() }} // ready
+            </div>
+        </div>
+
+        <!-- Horizontal Top Ruler -->
+        <div class="retro-ruler-h d-none d-md-flex">
+            <div class="ruler-ticks">
+                <span class="ruler-tick">0</span>
+                <span class="ruler-tick">40</span>
+                <span class="ruler-tick">80</span>
+                <span class="ruler-tick">120</span>
+                <span class="ruler-tick">160</span>
+                <span class="ruler-tick">200</span>
+                <span class="ruler-tick">240</span>
+                <span class="ruler-tick">280</span>
+                <span class="ruler-tick">320</span>
+                <span class="ruler-tick">360</span>
+                <span class="ruler-tick">400</span>
+                <span class="ruler-tick">440</span>
+                <span class="ruler-tick">480</span>
+            </div>
+        </div>
+
+        <!-- Vertical Left Ruler -->
+        <div class="retro-ruler-v d-none d-md-flex">
+            <span>0</span>
+            <span>20</span>
+            <span>10</span>
+            <span>40</span>
+            <span>80</span>
+        </div>
+
+        <div id="services-content">
+            <div class="retro-window retro-services-window" id="services-window">
+                <div class="retro-window-titlebar">
+                    <div class="retro-window-title">
+                        <span>&gt;_ SERVICES_DAEMON.dir</span>
+                    </div>
+                    <div class="retro-window-controls">
+                        <button type="button" class="retro-win-btn" id="services-win-min" aria-label="Minimize">_</button>
+                        <button type="button" class="retro-win-btn" id="services-win-max" aria-label="Maximize">□</button>
+                        <button type="button" class="retro-win-btn" id="services-win-close" aria-label="Close">✕</button>
+                    </div>
                 </div>
+
+                <div class="retro-window-body retro-services-body">
+                    <span class="retro-corner-cross tl">+</span>
+                    <span class="retro-corner-cross tr">+</span>
+                    <span class="retro-corner-cross bl">+</span>
+                    <span class="retro-corner-cross br">+</span>
+
+                    <div class="retro-meta-row">
+                        <div class="status-badge">
+                            <span class="status-dot"></span>
+                            <span>[ DIR: /sys/services // {{ $services->count() }} ACTIVE_UNITS ]</span>
+                        </div>
+                        <div class="role-label">
+                            SLA_MODE // PRODUCTION_READY
+                        </div>
+                    </div>
+
+                    <div class="retro-cmd-line">C:\USER&gt; systemctl list-units --type=service</div>
+                    <h2 class="retro-services-heading">My <span>Services.</span></h2>
+
+                    <div class="row g-3">
+                        @forelse($services as $index => $service)
+                            @php $unitIndex = str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT); @endphp
+                            <div class="col-12 col-md-6">
+                                <div class="retro-service-card h-100">
+                                    <div class="retro-service-card-head">
+                                        <span class="retro-service-id">SVC_{{ $unitIndex }} // RUNNING</span>
+                                        <span class="retro-service-badge">[ONLINE]</span>
+                                    </div>
+                                    <div class="retro-service-main">
+                                        <span class="retro-service-icon-box">
+                                            @if($service->icon)
+                                                <i class="{{ $service->icon }}"></i>
+                                            @else
+                                                <span>&gt;_</span>
+                                            @endif
+                                        </span>
+                                        <h5 class="retro-service-title mb-0">{{ $service->title }}</h5>
+                                    </div>
+                                    <div class="retro-service-desc">{{ $service->description }}</div>
+                                    <div class="retro-service-footer">
+                                        <span class="retro-service-unit">unit: {{ Str::slug($service->title) }}.service</span>
+                                        <span>PID {{ 1024 + ($index * 37) }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        @empty
+                            <div class="col-12">
+                                <p class="retro-empty-msg mb-0">[WARN] No services available yet.</p>
+                            </div>
+                        @endforelse
+                    </div>
+
+                    <div class="retro-services-cta">
+                        <div>
+                            <div class="retro-services-cta-label">READY_TO_DEPLOY // COLLABORATION</div>
+                            <div class="retro-services-cta-copy">Need one of these capabilities for your product or team?</div>
+                        </div>
+                        <div class="retro-actions">
+                            <a href="#contact" class="btn-retro-beveled link-page">[ START_PROJECT.exe ]</a>
+                            <a href="#work" class="btn-retro-outline link-page">[ EXPLORE PROJECTS.sh ]</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Retro Win95 Taskbar -->
+        <div class="retro-taskbar">
+            <div class="retro-taskbar-left">
+                <a href="#home" class="retro-start-btn link-page" title="Return to Desktop" style="text-decoration: none;">
+                    <svg class="retro-start-flag" viewBox="0 0 16 16" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="1" y="2" width="6" height="5" fill="#ef4444"/>
+                        <rect x="8" y="1" width="6" height="5" fill="#22c55e"/>
+                        <rect x="2" y="8" width="6" height="5" fill="#3b82f6"/>
+                        <rect x="9" y="7" width="6" height="5" fill="#eab308"/>
+                    </svg>
+                    <span>Desktop</span>
+                </a>
+                <button type="button" class="retro-task-btn is-active" id="services-taskbar-btn">
+                    <span>[📁 Services.dir]</span>
+                </button>
+                <a href="#about" class="retro-task-btn link-page d-none d-md-inline-flex">
+                    <span>[📄 About_Me.txt]</span>
+                </a>
+                <a href="#work" class="retro-task-btn link-page d-none d-md-inline-flex">
+                    <span>[🗔 Portfolio.exe]</span>
+                </a>
+            </div>
+            <div class="retro-systray">
+                <div class="net-bars" title="Connection: Optimal">
+                    <span class="net-bar"></span>
+                    <span class="net-bar"></span>
+                    <span class="net-bar"></span>
+                    <span class="net-bar"></span>
+                </div>
+                <span class="location-badge">DAEMONS_OK</span>
+                <span class="systray-clock js-systray-clock">16:39</span>
+                <span class="systray-date js-systray-date d-none d-md-inline">10/11/2026</span>
             </div>
         </div>
     </div>
@@ -1428,6 +1556,16 @@
             '#contact-win-max',
             'contact-win-close',
             '#contact .retro-start-btn'
+        );
+
+        bindRetroSectionWindows(
+            'services-content',
+            [
+                { winId: 'services-window', minId: 'services-win-min', maxId: 'services-win-max', tabId: 'services-taskbar-btn' }
+            ],
+            '#services-win-max',
+            'services-win-close',
+            '#services .retro-start-btn'
         );
     })();
 </script>

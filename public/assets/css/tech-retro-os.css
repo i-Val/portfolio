@@ -942,10 +942,12 @@ body.index #loader-wrapper {
 }
 
 /* ==========================================================================
-   RETRO TECH OS - ABOUT SECTION STYLES
+   RETRO TECH OS - SHARED SUB-SECTION CHROME (#about, #services, #contact)
    ========================================================================== */
 
-body.dark.index #about.about-section {
+body.dark.index #about.about-section,
+body.dark.index #services.about-section,
+body.dark.index #contact.contact-section {
     background-color: #0d0f11 !important;
     background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.2px, transparent 1.2px) !important;
     background-size: 20px 20px !important;
@@ -959,11 +961,21 @@ body.dark.index #about.about-section {
 #about .retro-top-bar,
 #about .retro-ruler-h,
 #about .retro-ruler-v,
-#about .retro-taskbar {
+#about .retro-taskbar,
+#services .retro-top-bar,
+#services .retro-ruler-h,
+#services .retro-ruler-v,
+#services .retro-taskbar,
+#contact .retro-top-bar,
+#contact .retro-ruler-h,
+#contact .retro-ruler-v,
+#contact .retro-taskbar {
     position: fixed;
 }
 
-#about #about-content {
+#about #about-content,
+#services #services-content,
+#contact #contact-content {
     position: relative;
     z-index: 20;
     width: 100%;
@@ -973,9 +985,44 @@ body.dark.index #about.about-section {
     transition: max-width 0.25s ease;
 }
 
-#about #about-content.is-wide {
+#about #about-content.is-wide,
+#services #services-content.is-wide,
+#contact #contact-content.is-wide {
     max-width: calc(100vw - 96px);
 }
+
+#about .retro-window.is-collapsed .retro-window-body,
+#services .retro-window.is-collapsed .retro-window-body,
+#contact .retro-window.is-collapsed .retro-window-body {
+    display: none;
+}
+
+#about .retro-cmd-line,
+#services .retro-cmd-line,
+#contact .retro-cmd-line {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: #4ade80;
+    margin-bottom: 10px;
+    letter-spacing: 0.4px;
+}
+
+#about .retro-dot-pulse,
+#services .retro-dot-pulse,
+#contact .retro-dot-pulse {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #10b981;
+    box-shadow: 0 0 8px #10b981;
+    display: inline-block;
+    animation: retro-pulse 2s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   RETRO TECH OS - ABOUT SECTION STYLES
+   ========================================================================== */
 
 #about .retro-about-window,
 #about .retro-skills-window {
@@ -988,23 +1035,10 @@ body.dark.index #about.about-section {
     margin-top: 28px;
 }
 
-#about .retro-window.is-collapsed .retro-window-body {
-    display: none;
-}
-
 #about .retro-about-body,
 #about .retro-skills-body {
     padding: 30px 36px 34px;
     background: #0f1113;
-}
-
-#about .retro-cmd-line {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-    font-weight: 700;
-    color: #4ade80;
-    margin-bottom: 10px;
-    letter-spacing: 0.4px;
 }
 
 body.dark #about .retro-about-heading {
@@ -1340,60 +1374,15 @@ body.dark #about .retro-empty-msg {
    RETRO TECH OS - CONTACT SECTION STYLES
    ========================================================================== */
 
-body.dark.index #contact.contact-section {
-    background-color: #0d0f11 !important;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.2px, transparent 1.2px) !important;
-    background-size: 20px 20px !important;
-    font-family: 'IBM Plex Mono', monospace;
-    min-height: 100vh;
-    position: relative;
-    padding: 0;
-    color: #e5e7eb;
-}
-
-#contact .retro-top-bar,
-#contact .retro-ruler-h,
-#contact .retro-ruler-v,
-#contact .retro-taskbar {
-    position: fixed;
-}
-
-#contact #contact-content {
-    position: relative;
-    z-index: 20;
-    width: 100%;
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 86px 28px 84px 48px;
-    transition: max-width 0.25s ease;
-}
-
-#contact #contact-content.is-wide {
-    max-width: calc(100vw - 96px);
-}
-
 #contact .retro-contact-window {
     width: 100%;
     max-width: 100%;
     margin: 0;
 }
 
-#contact .retro-window.is-collapsed .retro-window-body {
-    display: none;
-}
-
 #contact .retro-contact-body {
     padding: 30px 36px 34px;
     background: #0f1113;
-}
-
-#contact .retro-cmd-line {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-    font-weight: 700;
-    color: #4ade80;
-    margin-bottom: 10px;
-    letter-spacing: 0.4px;
 }
 
 body.dark #contact .retro-contact-heading {
@@ -1637,16 +1626,6 @@ body.dark #contact .contactform ::placeholder {
     color: #fca5a5;
 }
 
-#contact .retro-dot-pulse {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background-color: #10b981;
-    box-shadow: 0 0 8px #10b981;
-    display: inline-block;
-    animation: retro-pulse 2s infinite ease-in-out;
-}
-
 /* Contact Responsive */
 @media (max-width: 991px) {
     #contact #contact-content {
@@ -1676,5 +1655,191 @@ body.dark #contact .contactform ::placeholder {
     body.dark #contact .retro-contact-heading {
         font-size: 30px;
         margin-bottom: 18px;
+    }
+}
+
+/* ==========================================================================
+   RETRO TECH OS - SERVICES SECTION STYLES
+   ========================================================================== */
+
+#services .retro-services-window {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+#services .retro-services-body {
+    padding: 30px 36px 34px;
+    background: #0f1113;
+}
+
+body.dark #services .retro-services-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    line-height: 1.12;
+    font-weight: 400;
+    color: #ffffff !important;
+    margin: 0 0 26px 0;
+}
+
+body.dark #services .retro-services-heading span {
+    color: #9ca3af !important;
+    font-style: italic;
+}
+
+#services .retro-service-card {
+    background: #13161b;
+    border: 1px solid #2b3038;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#services .retro-service-card:hover {
+    transform: translateY(-2px);
+    border-color: #6b7280;
+    background: #171b21;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+#services .retro-service-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+#services .retro-service-id {
+    color: #6b7280;
+}
+
+#services .retro-service-badge {
+    color: #4ade80;
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    padding: 1px 6px;
+}
+
+#services .retro-service-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#services .retro-service-icon-box {
+    width: 40px;
+    height: 40px;
+    background: #0b0d10;
+    border: 1px solid #2a2f37;
+    color: #4ade80;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+body.dark #services .retro-service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 500;
+    color: #ffffff !important;
+    line-height: 1.25;
+}
+
+#services .retro-service-desc {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #d1d5db;
+    margin: 0;
+}
+
+#services .retro-service-footer {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px dashed #262b33;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: #6b7280;
+}
+
+#services .retro-service-unit {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#services .retro-services-cta {
+    margin-top: 26px;
+    padding: 18px 20px;
+    background: #13161b;
+    border: 1px solid #2b3038;
+    border-left: 3px solid #4ade80;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+#services .retro-services-cta-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #4ade80;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+#services .retro-services-cta-copy {
+    font-size: 13px;
+    color: #d1d5db;
+}
+
+body.dark #services .retro-empty-msg {
+    font-size: 13px;
+    color: #9ca3af !important;
+    padding: 16px;
+    border: 1px dashed #374151;
+    background: #0b0d10;
+}
+
+/* Services Responsive */
+@media (max-width: 991px) {
+    #services #services-content {
+        padding: 82px 20px 76px 40px;
+    }
+
+    body.dark #services .retro-services-heading {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 767px) {
+    #services #services-content,
+    #services #services-content.is-wide {
+        max-width: 100%;
+        padding: 48px 12px 62px;
+    }
+
+    #services .retro-services-body {
+        padding: 22px 16px 24px;
+    }
+
+    body.dark #services .retro-services-heading {
+        font-size: 30px;
+        margin-bottom: 18px;
+    }
+
+    #services .retro-services-cta {
+        padding: 16px;
     }
 }

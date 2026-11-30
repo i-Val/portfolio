@@ -3,8 +3,9 @@
    Inspired by classic 90s Cyber / Hacker Workstation Desktop
    ========================================================================== */
 
-/* Disable old sliding gray loader on index */
-body.index #loader-wrapper {
+/* Disable old sliding gray loader on retro OS pages */
+body.index #loader-wrapper,
+body.retro-os-page #loader-wrapper {
     display: none !important;
 }
 
@@ -948,6 +949,7 @@ body.index #loader-wrapper {
 body.dark.index #about.about-section,
 body.dark.index #services.about-section,
 body.dark.index #work.work-section,
+body.dark.retro-os-page #work.work-section,
 body.dark.index #contact.contact-section {
     background-color: #0d0f11 !important;
     background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.2px, transparent 1.2px) !important;
@@ -2100,6 +2102,240 @@ body.dark #work .portfolio-pagination .text-muted {
 
     body.dark #work .retro-work-heading {
         font-size: 30px;
+        margin-bottom: 18px;
+    }
+}
+
+/* ==========================================================================
+   RETRO TECH OS - PORTFOLIO DETAILS PAGE STYLES
+   ========================================================================== */
+
+#work .retro-project-detail-window {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+#work .retro-project-detail-body {
+    padding: 30px 36px 34px;
+    background: #0f1113;
+}
+
+#work .retro-detail-nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed #262b33;
+}
+
+#work .retro-detail-meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 6px 12px;
+    background: #13161b;
+    border: 1px solid #2b3038;
+    font-size: 11.5px;
+    color: #d1d5db;
+}
+
+#work .retro-detail-meta-pill span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#work .retro-detail-meta-pill .material-icons {
+    font-size: 15px;
+    color: #4ade80;
+}
+
+body.dark #work .retro-detail-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    line-height: 1.15;
+    font-weight: 400;
+    color: #ffffff !important;
+    margin: 0 0 24px 0;
+}
+
+#work .retro-project-gallery {
+    margin: 0 0 26px 0;
+    background-color: #090b0d;
+    border: 1px solid #30363d;
+    border-radius: 0;
+    overflow: hidden;
+}
+
+#work .retro-gallery-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 14px;
+    background: #171a1f;
+    border-bottom: 1px solid #2b3038;
+    font-size: 11px;
+    color: #9ca3af;
+}
+
+#work .retro-gallery-topbar .retro-gallery-tag {
+    color: #4ade80;
+    font-weight: 700;
+}
+
+#work .retro-project-gallery .gallery-stage {
+    background-color: #07090b;
+    min-height: 260px;
+}
+
+#work .retro-project-gallery .gallery-stage-img {
+    display: block;
+    width: 100%;
+    max-height: 540px;
+    object-fit: contain;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    cursor: zoom-in;
+}
+
+#work .retro-project-gallery .gallery-nav-btn,
+#work .retro-project-gallery .gallery-zoom-btn {
+    border-radius: 0;
+    background-color: rgba(15, 17, 19, 0.88);
+    border: 1px solid #4b5563;
+}
+
+#work .retro-project-gallery .gallery-nav-btn:hover,
+#work .retro-project-gallery .gallery-zoom-btn:hover {
+    background-color: #4ade80;
+    color: #000000;
+    border-color: #4ade80;
+}
+
+#work .retro-project-gallery .gallery-caption-bar {
+    background-color: #13161b;
+    border-top: 1px solid #2b3038;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    padding: 10px 14px;
+}
+
+#work .retro-project-gallery .gallery-counter {
+    color: #4ade80;
+    font-weight: 700;
+}
+
+#work .retro-project-gallery .gallery-thumbs {
+    background-color: #0b0d10;
+    border-top: 1px solid #262b33;
+    padding: 12px 14px;
+}
+
+#work .retro-project-gallery .gallery-thumb-btn {
+    border-radius: 0;
+    background-color: #13161b;
+    border: 1px solid #2b3038;
+    padding: 5px;
+}
+
+#work .retro-project-gallery .gallery-thumb-btn:hover,
+#work .retro-project-gallery .gallery-thumb-btn.is-active {
+    border-color: #4ade80;
+    background-color: #171b21;
+}
+
+#work .retro-project-gallery .gallery-thumb-img {
+    display: block;
+    width: 100% !important;
+    height: 64px !important;
+    object-fit: cover;
+    border-radius: 0 !important;
+    margin: 0 0 6px 0 !important;
+}
+
+#work .retro-project-gallery .gallery-thumb-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+}
+
+#work .retro-project-desc-box {
+    background: #13161b;
+    border: 1px solid #2b3038;
+    border-left: 3px solid #4ade80;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+}
+
+#work .retro-project-desc-head {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #4ade80;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+#work .retro-project-desc-copy {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #d1d5db;
+}
+
+body.retro-os-page .gallery-lightbox {
+    background-color: rgba(7, 9, 11, 0.96);
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+body.retro-os-page .gallery-lightbox .gallery-lightbox-img {
+    border: 1px solid #30363d;
+    border-radius: 0;
+}
+
+body.retro-os-page .gallery-lightbox .gallery-lightbox-close,
+body.retro-os-page .gallery-lightbox .gallery-nav-btn {
+    border-radius: 0;
+    background-color: rgba(15, 17, 19, 0.9);
+    border: 1px solid #4b5563;
+}
+
+body.retro-os-page .gallery-lightbox .gallery-lightbox-close:hover,
+body.retro-os-page .gallery-lightbox .gallery-nav-btn:hover {
+    background-color: #4ade80;
+    color: #000000;
+    border-color: #4ade80;
+}
+
+body.retro-os-page .gallery-lightbox .gallery-lightbox-caption {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: #e5e7eb;
+}
+
+body.retro-os-page .gallery-lightbox #lightbox-counter {
+    color: #4ade80;
+    font-weight: 700;
+}
+
+@media (max-width: 991px) {
+    body.dark #work .retro-detail-heading {
+        font-size: 34px;
+    }
+}
+
+@media (max-width: 767px) {
+    #work .retro-project-detail-body {
+        padding: 22px 16px 24px;
+    }
+
+    body.dark #work .retro-detail-heading {
+        font-size: 28px;
         margin-bottom: 18px;
     }
 }

@@ -1134,50 +1134,127 @@
     </div>
 
     <div class="section blog-section" id="blog">
-        <div id="blog-content">
-            <div class="heading text-left text-md-center">
-                <h2>latest <span>posts</span></h2>
+        <!-- Top Status Bar -->
+        <div class="retro-top-bar">
+            <div class="system-status">
+                <span class="retro-dot-pulse"></span>
+                <span>BLOG_FEED // Blog_Logs.log // status: synced</span>
             </div>
-            <div class="container">
-                <div class="row">
-                    @forelse($posts as $post)
-                        @php
-                            $coverImage = $post->cover_image ? Storage::url($post->cover_image) : asset('assets/images/blog/blog-post-1.jpg');
-                            $date = $post->published_at ?: $post->created_at;
-                        @endphp
-                        <div class="col-12 col-md-6 col-lg-4 blog-grid-item">
-                            <div class="blog-grid-card">
-                                <div class="post-thumb">
-                                    <a href="{{ route('single-blog', $post->id) }}">
-                                        <img src="{{ $coverImage }}" class="img-fluid" alt="{{ $post->title }}">
-                                    </a>
-                                    <div class="post-date-badge">
-                                        <span class="day">{{ $date?->format('d') }}</span>
-                                        <span class="month">{{ strtoupper($date?->format('M')) }}</span>
-                                    </div>
-                                </div>
-                                <div class="post-content">
-                                    <div class="entry-header">
-                                        <a href="{{ route('single-blog', $post->id) }}" class="post-title">{{ $post->title }}</a>
-                                        <p class="post-excerpt">{{ Str::limit(strip_tags($post->excerpt ?: $post->body), 110) }}</p>
-                                    </div>
-                                    <div class="post-footer">
-                                        <a href="{{ route('single-blog', $post->id) }}" class="read-more-link">
-                                            <span>read more</span> <i class="fa fa-arrow-right"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    @empty
-                        <div class="col-12"><p class="text-center">No blog posts published yet.</p></div>
-                    @endforelse
-                </div>
-                <div class="row">
-                    <div class="col-12 text-center mt-4">
-                        <a href="{{ route('blogs') }}" class="btn main-btn allposts"><span>all posts</span></a>
+            <div class="system-commits d-none d-sm-block">
+                entries: {{ $posts->count() }} // latest
+            </div>
+        </div>
+
+        <!-- Horizontal Top Ruler -->
+        <div class="retro-ruler-h d-none d-md-flex">
+            <div class="ruler-ticks">
+                <span class="ruler-tick">0</span>
+                <span class="ruler-tick">40</span>
+                <span class="ruler-tick">80</span>
+                <span class="ruler-tick">120</span>
+                <span class="ruler-tick">160</span>
+                <span class="ruler-tick">200</span>
+                <span class="ruler-tick">240</span>
+                <span class="ruler-tick">280</span>
+                <span class="ruler-tick">320</span>
+                <span class="ruler-tick">360</span>
+                <span class="ruler-tick">400</span>
+                <span class="ruler-tick">440</span>
+                <span class="ruler-tick">480</span>
+            </div>
+        </div>
+
+        <!-- Vertical Left Ruler -->
+        <div class="retro-ruler-v d-none d-md-flex">
+            <span>0</span>
+            <span>20</span>
+            <span>10</span>
+            <span>40</span>
+            <span>80</span>
+        </div>
+
+        <div id="blog-content">
+            <div class="retro-window retro-blog-window" id="home-blog-window">
+                <div class="retro-window-titlebar">
+                    <div class="retro-window-title">
+                        <span>&gt;_ BLOG_FEED.log</span>
+                    </div>
+                    <div class="retro-window-controls">
+                        <button type="button" class="retro-win-btn" id="home-blog-win-min" aria-label="Minimize">_</button>
+                        <button type="button" class="retro-win-btn" id="home-blog-win-max" aria-label="Maximize">□</button>
+                        <button type="button" class="retro-win-btn" id="home-blog-win-close" aria-label="Close">✕</button>
                     </div>
                 </div>
+
+                <div class="retro-window-body retro-blog-body">
+                    <span class="retro-corner-cross tl">+</span>
+                    <span class="retro-corner-cross tr">+</span>
+                    <span class="retro-corner-cross bl">+</span>
+                    <span class="retro-corner-cross br">+</span>
+
+                    <div class="retro-meta-row">
+                        <div class="status-badge">
+                            <span class="status-dot"></span>
+                            <span>[ FEED: /var/log/articles // {{ $posts->count() }} RECENT ]</span>
+                        </div>
+                        <div class="role-label">
+                            STREAM // PUBLISHED
+                        </div>
+                    </div>
+
+                    <div class="retro-cmd-line">C:\USER&gt; tail -n 3 /var/log/blog.log</div>
+                    <h2 class="retro-blog-heading">Latest <span>Posts.</span></h2>
+
+                    <div class="row g-3">
+                        @forelse($posts as $index => $post)
+                            @include('partials.retro-blog-card', ['post' => $post, 'index' => $index, 'startNumber' => 1])
+                        @empty
+                            <div class="col-12">
+                                <p class="retro-empty-msg mb-0">[WARN] No blog posts published yet.</p>
+                            </div>
+                        @endforelse
+                    </div>
+
+                    <div class="mt-4 d-flex flex-wrap gap-3">
+                        <a href="{{ route('blogs') }}" class="btn-retro-beveled">[ VIEW_ALL_POSTS.dir ]</a>
+                        <a href="#contact" class="btn-retro-outline link-page">[ SUBSCRIBE / CONTACT ]</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Retro Win95 Taskbar -->
+        <div class="retro-taskbar">
+            <div class="retro-taskbar-left">
+                <a href="#home" class="retro-start-btn link-page" title="Return to Desktop" style="text-decoration: none;">
+                    <svg class="retro-start-flag" viewBox="0 0 16 16" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="1" y="2" width="6" height="5" fill="#ef4444"/>
+                        <rect x="8" y="1" width="6" height="5" fill="#22c55e"/>
+                        <rect x="2" y="8" width="6" height="5" fill="#3b82f6"/>
+                        <rect x="9" y="7" width="6" height="5" fill="#eab308"/>
+                    </svg>
+                    <span>Desktop</span>
+                </a>
+                <button type="button" class="retro-task-btn is-active" id="home-blog-taskbar-btn">
+                    <span>[📝 Blog_Feed.log]</span>
+                </button>
+                <a href="#work" class="retro-task-btn link-page d-none d-md-inline-flex">
+                    <span>[🗔 Portfolio.exe]</span>
+                </a>
+                <a href="#about" class="retro-task-btn link-page d-none d-md-inline-flex">
+                    <span>[📄 About_Me.txt]</span>
+                </a>
+            </div>
+            <div class="retro-systray">
+                <div class="net-bars" title="Connection: Optimal">
+                    <span class="net-bar"></span>
+                    <span class="net-bar"></span>
+                    <span class="net-bar"></span>
+                    <span class="net-bar"></span>
+                </div>
+                <span class="location-badge">FEED_SYNC</span>
+                <span class="systray-clock js-systray-clock">16:39</span>
+                <span class="systray-date js-systray-date d-none d-md-inline">10/11/2026</span>
             </div>
         </div>
     </div>
@@ -1685,6 +1762,16 @@
             '#work-win-max',
             'work-win-close',
             '#work .retro-start-btn'
+        );
+
+        bindRetroSectionWindows(
+            'blog-content',
+            [
+                { winId: 'home-blog-window', minId: 'home-blog-win-min', maxId: 'home-blog-win-max', tabId: 'home-blog-taskbar-btn' }
+            ],
+            '#home-blog-win-max',
+            'home-blog-win-close',
+            '#blog .retro-start-btn'
         );
     })();
 </script>
